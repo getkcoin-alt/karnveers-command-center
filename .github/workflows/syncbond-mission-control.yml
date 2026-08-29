@@ -21,5 +21,7 @@ jobs:
           bunx eslint
           src/components/ScrappyTerminal.tsx
           src/lib/syncbond.ts
+          src/lib/promotionApproval.ts
           'src/routes/scrappy-status[.]json.ts'
+          'src/routes/scrappy-approval[.]json.ts'
       - run: bun run build
