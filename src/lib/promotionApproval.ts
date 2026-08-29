@@ -1,9 +1,4 @@
-import {
-  createPrivateKey,
-  randomUUID,
-  sign,
-  timingSafeEqual,
-} from "node:crypto";
+import { createPrivateKey, randomUUID, sign, timingSafeEqual } from "node:crypto";
 
 export const APPROVAL_SCHEMA = "scrappy-promotion-approval.v0.3" as const;
 export const SIGNATURE_ALGORITHM = "ed25519" as const;
