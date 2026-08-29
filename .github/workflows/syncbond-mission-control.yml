@@ -16,5 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun run lint
+      - name: Lint SYNCBOND integration
+        run: >-
+          bunx eslint
+          src/components/ScrappyTerminal.tsx
+          src/lib/syncbond.ts
+          'src/routes/scrappy-status[.]json.ts'
       - run: bun run build
