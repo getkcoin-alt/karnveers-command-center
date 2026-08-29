@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
+import type { NodeStatusPayload, SyncEnvelope } from "@/lib/syncbond";
 
-const STATUS = [
-  { label: "Pattern Recognition", value: "Active" },
-  { label: "Market Intelligence", value: "Online" },
-  { label: "Opportunity Scanner", value: "Running..." },
+const ARCHITECTURE = [
+  { label: "Protocol", value: "SYNCBOND v5" },
+  { label: "Role", value: "Human governance / read model" },
+  { label: "Telemetry", value: "use /status" },
 ];
 
 const COMMANDS: Record<string, string[]> = {
   "/help": [
     "Available: /about /scrappy /projects /research /observe /patterns /vision",
     "           /startup /roadmap /lab /contact /resume /status /boot /clear",
+    "/status reads live SYNCBOND node telemetry; unknown stays unknown.",
     "Some commands are not listed. Keep looking.",
   ],
   "/about": [
@@ -19,33 +21,34 @@ const COMMANDS: Record<string, string[]> = {
     "6+ years engineering automation, fintech and autonomous agents.",
   ],
   "/scrappy": [
-    "Scrappy Singh — personal AI operating system.",
-    "Long-term memory · pattern recognition · persona switching · Observation Mode.",
-    "Not a public product.",
+    "Scrappy Singh — continuity architecture, not a single model process.",
+    "Vault Zeta = continuity · Scrappy OS = execution · Forge = evolution.",
   ],
   "/projects": [
-    "01 Scrappy Singh — active build",
-    "02 EPN Labs — research initiative, raising funds",
-    "03 AI Voice Companion — prototyping",
-    "04 Autonomous Trading Agent — hibernating",
+    "01 Scrappy OS — machine control plane",
+    "02 Vault Zeta — identity, memory and continuity",
+    "03 Scrappy Forge — bounded coding/evolution engine",
+    "04 Command Center — human governance/read model",
   ],
   "/research": [
-    "Focus: agent memory, autonomous execution, market pattern discovery, HCI.",
+    "Focus: agent memory, world models, verifiable execution, multimodal HCI and Neural Canopy research.",
   ],
   "/observe": [
     "Observation Mode engaged.",
-    "Scanning for hidden opportunities, contradictions and missing information...",
+    "Rule: evidence, provenance and uncertainty before conclusions.",
   ],
   "/patterns": [
-    "Pattern engine: markets → behaviour → timing → leverage.",
-    "The rare skill is seeing patterns before everyone else.",
+    "Pattern engine: observations → relationships → hypotheses → verification.",
+    "Unverified patterns remain hypotheses, not truth.",
   ],
-  "/vision": ["Building AI that thinks, remembers, and helps humans build faster."],
+  "/vision": [
+    "Build intelligence that remembers, understands changing state, acts through scoped tools, verifies outcomes and learns.",
+  ],
   "/startup": ["Open to consulting, AI collaborations, startup advisory and product architecture."],
   "/roadmap": [
-    "Now  → Scrappy Singh memory core",
-    "Next → EPN Labs funding + research charter",
-    "Then → Voice companion public alpha",
+    "Now  → SYNCBOND v5 + cross-system contracts",
+    "Next → Vault Objective → Scrappy OS → verified Experience",
+    "Then → Omni-City v0 machine-readable simulation benchmark",
   ],
   "/lab": ["EPN Labs — independent research lab. https://epnlabs.com"],
   "/contact": [
@@ -53,16 +56,64 @@ const COMMANDS: Record<string, string[]> = {
     "x.com/karrnveer · github.com/getkcoin-alt · Udaipur, Rajasthan",
   ],
   "/resume": ["Dossier available in the Resume section — download the PDF there."],
-  "/status": ["Systems nominal. Memory warm. Coffee: critical."],
-  "/boot": ["🧬 🕳️ ⚙️  rebooting persona kernel... done."],
-  "/awaken_scrappy": ["◤ SCRAPPY ONLINE ◢ — persona kernel loaded, memory attached."],
-  "/init_memory": ["Memory lattice initialized. Context threads: ∞."],
+  "/boot": ["🧬 🕳️ ⚙️  interface reset complete. Continuity state is owned outside this UI."],
+  "/awaken_scrappy": ["◤ SCRAPPY INTERFACE ONLINE ◢ — use /status for evidence-backed node state."],
+  "/init_memory": ["Memory is owned by Vault Zeta; this UI does not fabricate memory state."],
   "/enter_lab": ["Access granted. Welcome to EPN Labs. https://epnlabs.com"],
-  "/pattern_scan": ["Scanning 14 signal streams... 3 anomalies flagged. Interesting."],
-  "/observe_world": ["The world is louder than it is informative. Filtering..."],
-  "/future": ["The future isn't predicted. It's engineered."],
-  "/epnlabs": ["EPN Labs — funding tomorrow's research. Status: raising."],
+  "/pattern_scan": [
+    "Pattern scan requires connected evidence sources; no synthetic anomaly count emitted.",
+  ],
+  "/observe_world": [
+    "World Model rule: observations carry source, freshness, confidence and provenance.",
+  ],
+  "/future": ["The future isn't predicted. It's engineered — and benchmarked."],
+  "/epnlabs": ["EPN Labs — research and experimentation layer."],
 };
+
+type StatusResponse = {
+  protocol: "SYNCBOND";
+  schema_version: string;
+  correlation_id: string;
+  nodes: SyncEnvelope<NodeStatusPayload>[];
+};
+
+function formatNode(node: SyncEnvelope<NodeStatusPayload>): string {
+  const { payload, resolution } = node;
+  const state =
+    resolution === "known"
+      ? payload.healthy === true
+        ? "HEALTHY"
+        : payload.healthy === false
+          ? "UNHEALTHY"
+          : "UNKNOWN"
+      : resolution.toUpperCase();
+  const latency = typeof payload.latency_ms === "number" ? ` · ${payload.latency_ms}ms` : "";
+  const detail = payload.detail ? ` · ${payload.detail}` : "";
+  return `${payload.component.padEnd(14)} ${state}${latency}${detail}`;
+}
+
+async function readLiveStatus(): Promise<string[]> {
+  try {
+    const response = await fetch("/scrappy-status.json", {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      return [`status read failed: HTTP ${response.status} — no health claim made`];
+    }
+    const body = (await response.json()) as StatusResponse;
+    if (body.protocol !== "SYNCBOND" || !Array.isArray(body.nodes)) {
+      return ["status response failed contract validation — no health claim made"];
+    }
+    return [
+      `SYNCBOND ${body.schema_version} · correlation ${body.correlation_id}`,
+      ...body.nodes.map(formatNode),
+    ];
+  } catch {
+    return ["status endpoint unavailable — no health claim made"];
+  }
+}
 
 /** Hidden easter-egg interface unlocked by clicking the glyph cluster five times. */
 export function ScrappyTerminal({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -83,7 +134,7 @@ export function ScrappyTerminal({ open, onClose }: { open: boolean; onClose: () 
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [history]);
 
-  const run = (raw: string) => {
+  const run = async (raw: string) => {
     const cmd = raw.trim().toLowerCase();
     if (!cmd) return;
     if (cmd === "/clear" || cmd === "clear") {
@@ -91,7 +142,10 @@ export function ScrappyTerminal({ open, onClose }: { open: boolean; onClose: () 
       return;
     }
     const key = cmd.startsWith("/") ? cmd : `/${cmd}`;
-    const out = COMMANDS[key] ?? [`command not found: ${cmd} — try /help`];
+    const out =
+      key === "/status"
+        ? await readLiveStatus()
+        : (COMMANDS[key] ?? [`command not found: ${cmd} — try /help`]);
     setHistory((h) => [...h, { cmd, out }]);
   };
 
@@ -126,7 +180,7 @@ export function ScrappyTerminal({ open, onClose }: { open: boolean; onClose: () 
             </div>
 
             <div className="space-y-2">
-              {STATUS.map((s, i) => (
+              {ARCHITECTURE.map((s, i) => (
                 <motion.p
                   key={s.label}
                   initial={{ opacity: 0, x: -10 }}
@@ -162,8 +216,9 @@ export function ScrappyTerminal({ open, onClose }: { open: boolean; onClose: () 
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                run(typed);
+                const command = typed;
                 setTyped("");
+                void run(command);
               }}
               className="mt-6 flex items-center gap-2 border-t border-border pt-4"
             >
