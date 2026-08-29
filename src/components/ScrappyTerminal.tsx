@@ -41,7 +41,9 @@ const COMMANDS: Record<string, string[]> = {
     "Pattern engine: observations → relationships → hypotheses → verification.",
     "Unverified patterns remain hypotheses, not truth.",
   ],
-  "/vision": ["Build intelligence that remembers, understands changing state, acts through scoped tools, verifies outcomes and learns."],
+  "/vision": [
+    "Build intelligence that remembers, understands changing state, acts through scoped tools, verifies outcomes and learns.",
+  ],
   "/startup": ["Open to consulting, AI collaborations, startup advisory and product architecture."],
   "/roadmap": [
     "Now  → SYNCBOND v5 + cross-system contracts",
@@ -58,8 +60,12 @@ const COMMANDS: Record<string, string[]> = {
   "/awaken_scrappy": ["◤ SCRAPPY INTERFACE ONLINE ◢ — use /status for evidence-backed node state."],
   "/init_memory": ["Memory is owned by Vault Zeta; this UI does not fabricate memory state."],
   "/enter_lab": ["Access granted. Welcome to EPN Labs. https://epnlabs.com"],
-  "/pattern_scan": ["Pattern scan requires connected evidence sources; no synthetic anomaly count emitted."],
-  "/observe_world": ["World Model rule: observations carry source, freshness, confidence and provenance."],
+  "/pattern_scan": [
+    "Pattern scan requires connected evidence sources; no synthetic anomaly count emitted.",
+  ],
+  "/observe_world": [
+    "World Model rule: observations carry source, freshness, confidence and provenance.",
+  ],
   "/future": ["The future isn't predicted. It's engineered — and benchmarked."],
   "/epnlabs": ["EPN Labs — research and experimentation layer."],
 };
@@ -136,9 +142,10 @@ export function ScrappyTerminal({ open, onClose }: { open: boolean; onClose: () 
       return;
     }
     const key = cmd.startsWith("/") ? cmd : `/${cmd}`;
-    const out = key === "/status"
-      ? await readLiveStatus()
-      : COMMANDS[key] ?? [`command not found: ${cmd} — try /help`];
+    const out =
+      key === "/status"
+        ? await readLiveStatus()
+        : (COMMANDS[key] ?? [`command not found: ${cmd} — try /help`]);
     setHistory((h) => [...h, { cmd, out }]);
   };
 
