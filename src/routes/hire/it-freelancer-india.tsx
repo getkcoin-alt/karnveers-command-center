@@ -18,7 +18,7 @@ const service = SERVICES.find((s) => s.slug === "it-freelancer-india") || SERVIC
 const LANDING_FAQS: ProjectFaq[] = [
   {
     q: "How do I hire a freelance developer in India?",
-    a: "Email kssonigara@gmail.com or call +91-73000-03101. Every project with Karnveer Singh starts with a initial scoping conversation and a fixed first milestone to establish architecture, timeline, and cost upfront.",
+    a: `Email ${PERSON.email} or call ${PERSON.phones.join(" or ")}. Every project with Karnveer Singh starts with a initial scoping conversation and a fixed first milestone to establish architecture, timeline, and cost upfront.`,
   },
   {
     q: "What tech stack does Karnveer Singh work with?",
@@ -87,12 +87,15 @@ function ITFreelancerLanding() {
           >
             Start a Project
           </a>
-          <a
-            href={`tel:${PERSON.telephone.replace(/-/g, "")}`}
-            className="rounded-full border border-border px-6 py-3 text-sm text-foreground transition-colors hover:border-accent/60 hover:text-accent"
-          >
-            {PERSON.telephone}
-          </a>
+          {PERSON.phones.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:${phone.replace(/-/g, "")}`}
+              className="rounded-full border border-border px-6 py-3 text-sm text-foreground transition-colors hover:border-accent/60 hover:text-accent"
+            >
+              {phone}
+            </a>
+          ))}
         </div>
 
         <section aria-label="Core Capabilities" className="mt-16">

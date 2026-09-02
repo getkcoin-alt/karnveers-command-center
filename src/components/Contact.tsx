@@ -1,21 +1,22 @@
 import { useState, type FormEvent } from "react";
 import { Github, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { toast } from "sonner";
+import { PERSON } from "@/lib/site";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const CHANNELS = [
   {
     icon: Mail,
     label: "Email",
-    value: "kssonigara@gmail.com",
-    href: "mailto:kssonigara@gmail.com",
+    value: PERSON.email,
+    href: `mailto:${PERSON.email}`,
   },
-  {
+  ...PERSON.phones.map((phone, index) => ({
     icon: Phone,
-    label: "Phone",
-    value: "+91 73000 03101",
-    href: "tel:+917300003101",
-  },
+    label: index === 0 ? "Phone" : "Alternate phone",
+    value: phone.replace(/-/g, " "),
+    href: `tel:${phone.replace(/-/g, "")}`,
+  })),
   {
     icon: Linkedin,
     label: "LinkedIn",

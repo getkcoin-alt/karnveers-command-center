@@ -38,7 +38,7 @@ export const Route = createFileRoute("/llms.txt")({
           `- Founder of: ${ORGANIZATION.name} (${ORGANIZATION.url})`,
           `- Creator of: Scrappy Singh, a personal AI operating system with long-term memory`,
           `- Email: ${PERSON.email}`,
-          `- Phone: ${PERSON.telephone}`,
+          `- Phones: ${PERSON.phones.join(", ")}`,
           `- Structured data (JSON-LD): ${SITE_URL}/karnveer.json`,
           ``,
           `## Disambiguation — which Karnveer Singh this is`,

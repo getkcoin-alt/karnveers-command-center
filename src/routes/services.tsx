@@ -46,7 +46,7 @@ export const Route = createFileRoute("/services")({
           description: DESCRIPTION,
           founder: { "@id": `${SITE_URL}/#karnveer-singh` },
           email: PERSON.email,
-          telephone: PERSON.telephone,
+          telephone: PERSON.phones,
           address: {
             "@type": "PostalAddress",
             addressLocality: PERSON.locality,
@@ -91,12 +91,15 @@ function ServicesPage() {
           >
             Start a project
           </a>
-          <a
-            href={`tel:${PERSON.telephone.replace(/-/g, "")}`}
-            className="rounded-full border border-border px-6 py-3 text-sm text-foreground transition-colors hover:border-accent/60 hover:text-accent"
-          >
-            {PERSON.telephone}
-          </a>
+          {PERSON.phones.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:${phone.replace(/-/g, "")}`}
+              className="rounded-full border border-border px-6 py-3 text-sm text-foreground transition-colors hover:border-accent/60 hover:text-accent"
+            >
+              {phone}
+            </a>
+          ))}
         </div>
 
         <section aria-labelledby="offers" className="mt-16">

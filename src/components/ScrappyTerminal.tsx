@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
+import { PERSON } from "@/lib/site";
 
 const STATUS = [
   { label: "Pattern Recognition", value: "Active" },
@@ -49,7 +50,7 @@ const COMMANDS: Record<string, string[]> = {
   ],
   "/lab": ["EPN Labs — independent research lab. https://epnlabs.com"],
   "/contact": [
-    "kssonigara@gmail.com · +91 73000 03101",
+    `${PERSON.email} · ${PERSON.phones.map((phone) => phone.replace(/-/g, " ")).join(" · ")}`,
     "x.com/karrnveer · github.com/getkcoin-alt · Udaipur, Rajasthan",
   ],
   "/resume": ["Dossier available in the Resume section — download the PDF there."],

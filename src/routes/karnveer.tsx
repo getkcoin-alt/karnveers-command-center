@@ -195,12 +195,14 @@ function KarnveerPage() {
                 {PERSON.email}
               </a>
             </li>
-            <li>
-              Phone:{" "}
-              <a className="text-accent hover:underline" href={`tel:${PERSON.telephone.replace(/-/g, "")}`}>
-                {PERSON.telephone}
-              </a>
-            </li>
+            {PERSON.phones.map((phone, index) => (
+              <li key={phone}>
+                {index === 0 ? "Phone" : "Alternate phone"}:{" "}
+                <a className="text-accent hover:underline" href={`tel:${phone.replace(/-/g, "")}`}>
+                  {phone}
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
 

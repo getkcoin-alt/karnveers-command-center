@@ -37,6 +37,8 @@ export const imageObject = (
   caption,
 });
 
+export const PHONE_NUMBERS = ["+91-73000-03101", "+91-82090-19669"] as const;
+
 export const PERSON = {
   name: "Karnveer Singh",
   legalName: "Karnveer Singh Sonigara",
@@ -52,7 +54,8 @@ export const PERSON = {
     "Karnveer Singh (full name Karnveer Singh Sonigara, also known as K.V.) is an AI automation developer and system architect from Udaipur, Rajasthan, India — founder of EPN Labs and creator of Scrappy Singh. He is not the Indian cricketer Karanveer Singh, not the Rajasthan Congress spokesperson Karanveer Singh Rajpura, and not Sepoy Karn Veer Singh of the Rajput Regiment.",
 
   email: "kssonigara@gmail.com",
-  telephone: "+91-73000-03101",
+  telephone: PHONE_NUMBERS[0],
+  phones: PHONE_NUMBERS,
   locality: "Udaipur",
   region: "Rajasthan",
   postalCode: "313002",
@@ -1228,7 +1231,7 @@ export const SITE_FAQS: ProjectFaq[] = [
   },
   {
     q: "Can I hire Karnveer Singh as a freelance developer for a single project?",
-    a: "Yes. Karnveer Singh takes single-project engagements — web apps, mobile apps, automation pipelines, or SEO/AEO builds. Every project starts with a scoping call and a fixed first milestone. Email kssonigara@gmail.com or call +91-73000-03101.",
+    a: `Yes. Karnveer Singh takes single-project engagements — web apps, mobile apps, automation pipelines, or SEO/AEO builds. Every project starts with a scoping call and a fixed first milestone. Email ${PERSON.email} or call ${PERSON.phones.join(" or ")}.`,
   },
 ];
 
@@ -1252,7 +1255,7 @@ export const personSchema = () => ({
   disambiguatingDescription: PERSON.disambiguatingDescription,
 
   email: `mailto:${PERSON.email}`,
-  telephone: PERSON.telephone,
+  telephone: PERSON.phones,
   nationality: "Indian",
   knowsLanguage: ["English", "Hindi"],
   address: {
@@ -1287,7 +1290,7 @@ export const organizationSchema = () => ({
       "@type": "ContactPoint",
       contactType: "research and collaboration",
       email: PERSON.email,
-      telephone: PERSON.telephone,
+      telephone: PERSON.phones,
       areaServed: "Worldwide",
       availableLanguage: ["English", "Hindi"],
     },
@@ -1578,7 +1581,7 @@ export const SERVICES: ServiceOffer[] = [
 export const SERVICE_FAQS: ProjectFaq[] = [
   {
     q: "Can I hire Karnveer Singh as an AI agent developer?",
-    a: "Yes. Karnveer Singh takes on AI agent and AI automation engagements — from a scoped build to an embedded technical partner role. Email kssonigara@gmail.com or call +91-73000-03101 to start.",
+    a: `Yes. Karnveer Singh takes on AI agent and AI automation engagements — from a scoped build to an embedded technical partner role. Email ${PERSON.email} or call ${PERSON.phones.join(" or ")} to start.`,
   },
   {
     q: "What does an AI automation developer actually deliver?",
@@ -1635,7 +1638,7 @@ export const IDENTITY_FAQS: ProjectFaq[] = [
   },
   {
     q: "How do I contact Karnveer?",
-    a: "Email kssonigara@gmail.com or call +91-73000-03101. He is also reachable on X (@karrnveer), GitHub and LinkedIn.",
+    a: `Email ${PERSON.email} or call ${PERSON.phones.join(" or ")}. He is also reachable on X (@karrnveer), GitHub and LinkedIn.`,
   },
 ];
 
@@ -1651,7 +1654,7 @@ export const serviceSchema = (s: ServiceOffer) => ({
   availableChannel: {
     "@type": "ServiceChannel",
     serviceUrl: `${SITE_URL}/services`,
-    servicePhone: PERSON.telephone,
+    servicePhone: PERSON.phones,
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",

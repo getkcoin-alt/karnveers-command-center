@@ -49,7 +49,7 @@ const FACTS: { label: string; value: string }[] = [
   { label: "Company", value: "EPN Labs (founder), Scriza Pvt. Ltd. (Senior Software Developer)" },
   { label: "Best known for", value: "Scrappy Singh, a personal AI operating system with long-term memory" },
   { label: "Core languages", value: "Python, Java, TypeScript, SQL" },
-  { label: "Contact", value: `${PERSON.email} · ${PERSON.telephone}` },
+  { label: "Contact", value: `${PERSON.email} · ${PERSON.phones.join(" · ")}` },
 ];
 
 const TIMELINE = [
@@ -226,9 +226,14 @@ function AboutKarnveer() {
             <li>
               Email: <a className="text-accent hover:underline" href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
             </li>
-            <li>
-              Phone: <a className="text-accent hover:underline" href={`tel:${PERSON.telephone.replace(/-/g, "")}`}>{PERSON.telephone}</a>
-            </li>
+            {PERSON.phones.map((phone, index) => (
+              <li key={phone}>
+                {index === 0 ? "Phone" : "Alternate phone"}:{" "}
+                <a className="text-accent hover:underline" href={`tel:${phone.replace(/-/g, "")}`}>
+                  {phone}
+                </a>
+              </li>
+            ))}
             {PERSON.sameAs.map((s) => (
               <li key={s}>
                 <a className="text-accent hover:underline" href={s} target="_blank" rel="me noreferrer">

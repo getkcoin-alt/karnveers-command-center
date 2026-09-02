@@ -91,12 +91,15 @@ function AIAutomationDeveloperLanding() {
           >
             Request a Workflow Audit
           </a>
-          <a
-            href={`tel:${PERSON.telephone.replace(/-/g, "")}`}
-            className="rounded-full border border-border px-6 py-3 text-sm text-foreground transition-colors hover:border-accent/60 hover:text-accent"
-          >
-            {PERSON.telephone}
-          </a>
+          {PERSON.phones.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:${phone.replace(/-/g, "")}`}
+              className="rounded-full border border-border px-6 py-3 text-sm text-foreground transition-colors hover:border-accent/60 hover:text-accent"
+            >
+              {phone}
+            </a>
+          ))}
         </div>
 
         <section aria-label="Key Deliverables" className="mt-16">
