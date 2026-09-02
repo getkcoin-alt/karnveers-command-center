@@ -13,6 +13,7 @@ import {
   canonical,
   faqSchema,
   organizationSchema,
+  professionalServiceSchema,
   pageMeta,
   personSchema,
   websiteSchema,
@@ -48,9 +49,9 @@ const ScrappyTerminal = lazy(() =>
   import("@/components/ScrappyTerminal").then((m) => ({ default: m.ScrappyTerminal })),
 );
 
-const TITLE = "Karnveer Singh (K.V.) — AI Automation Developer, Udaipur";
+const TITLE = "Karnveer Singh — AI Automation Partner for Agencies";
 const DESCRIPTION =
-  "Karnveer Singh Sonigara (K.V.) — AI automation developer and system architect in Udaipur. Founder of EPN Labs, creator of Scrappy Singh, 100+ sites shipped.";
+  "Independent AI automation developer for agencies, startups and growing teams worldwide. Workflow audits, AI agents, CRM and browser automation, backend systems, and white-label delivery.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,6 +60,7 @@ export const Route = createFileRoute("/")({
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(personSchema()) },
       { type: "application/ld+json", children: JSON.stringify(organizationSchema()) },
+      { type: "application/ld+json", children: JSON.stringify(professionalServiceSchema()) },
       { type: "application/ld+json", children: JSON.stringify(websiteSchema()) },
       { type: "application/ld+json", children: JSON.stringify(faqSchema(SITE_FAQS)) },
       {

@@ -24,7 +24,12 @@ const CHANNELS = [
     href: "https://www.linkedin.com/in/karnveer-singh-sonigara-3b0518286",
   },
   { icon: Twitter, label: "X / Twitter", value: "@karrnveer", href: "https://x.com/karrnveer" },
-  { icon: Github, label: "GitHub", value: "@getkcoin-alt", href: "https://github.com/getkcoin-alt" },
+  {
+    icon: Github,
+    label: "GitHub",
+    value: "@getkcoin-alt",
+    href: "https://github.com/getkcoin-alt",
+  },
   { icon: MapPin, label: "Based in", value: "Udaipur, Rajasthan — 313002", href: "#contact" },
 ];
 
@@ -40,7 +45,7 @@ export function Contact() {
     const message = String(data.get("message") ?? "");
 
     setSending(true);
-    const subject = encodeURIComponent(`Signal from ${name} — karn.world`);
+    const subject = encodeURIComponent(`Workflow enquiry from ${name} — karnveer.com`);
     const body = encodeURIComponent(`${message}\n\n—\n${name}\n${email}`);
     window.location.href = `mailto:kssonigara@gmail.com?subject=${subject}&body=${body}`;
 
@@ -57,8 +62,8 @@ export function Contact() {
     <section id="contact" className="relative mx-auto max-w-6xl px-5 py-28 sm:py-36">
       <SectionHeading
         eyebrow="09 — Uplink"
-        title="Let's engineer something."
-        description="Open to consulting, AI collaborations, startup advisory, and product architecture. Pick a channel or send a signal through the form."
+        title="Start with one expensive workflow."
+        description="Tell me where manual work, slow handoffs or disconnected tools are costing your team. I will reply with the next diagnostic step and a fixed first milestone."
       />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
@@ -121,7 +126,7 @@ export function Contact() {
                 name="message"
                 rows={5}
                 className="w-full resize-none rounded-xl border border-input bg-secondary/40 px-4 py-3 text-sm outline-none transition-colors focus:border-accent"
-                placeholder="What are you building?"
+                placeholder="Which workflow is slow, repetitive or error-prone? Which tools are involved?"
               />
             </label>
             <button
@@ -129,9 +134,8 @@ export function Contact() {
               disabled={sending}
               className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-glow)] transition-colors duration-300 hover:bg-accent hover:text-accent-foreground disabled:opacity-60"
             >
-              {sending ? "Transmitting..." : "Send Signal"}
+              {sending ? "Opening email..." : "Request a Workflow Audit"}
             </button>
-
           </form>
         </Reveal>
       </div>
@@ -143,7 +147,10 @@ export function Footer() {
   return (
     <footer className="border-t border-border/60 px-5 py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-xs text-muted-foreground sm:flex-row">
-        <p>© {new Date().getFullYear()} Karnveer Singh — Future isn&apos;t predicted. It&apos;s engineered.</p>
+        <p>
+          © {new Date().getFullYear()} Karnveer Singh — Future isn&apos;t predicted. It&apos;s
+          engineered.
+        </p>
         <p className="font-mono tracking-widest">🧬 🕳️ ⚙️</p>
       </div>
     </footer>

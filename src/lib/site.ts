@@ -48,7 +48,7 @@ export const PERSON = {
   alternateName: ["K.V.", "Karnveer", "Karnveer Singh", "Karnveer Singh Sonigara", "KV Sonigara"],
   jobTitle: "AI Automation Developer, System Architect & Market Researcher",
   description:
-    "Karnveer Singh is an AI automation developer, system architect and market researcher based in Udaipur, India. He is the founder of EPN Labs and the creator of Scrappy Singh, a personal AI operating system with long-term memory.",
+    "Karnveer Singh is an independent AI automation developer and backend systems engineer based in Udaipur, India, serving agencies, startups and growing teams worldwide through workflow audits, fixed-scope builds and white-label delivery partnerships.",
   /** Used to separate this entity from unrelated people who share the name. */
   disambiguatingDescription:
     "Karnveer Singh (full name Karnveer Singh Sonigara, also known as K.V.) is an AI automation developer and system architect from Udaipur, Rajasthan, India — founder of EPN Labs and creator of Scrappy Singh. He is not the Indian cricketer Karanveer Singh, not the Rajasthan Congress spokesperson Karanveer Singh Rajpura, and not Sepoy Karn Veer Singh of the Rajput Regiment.",
@@ -1203,7 +1203,7 @@ export const SITE_FAQS: ProjectFaq[] = [
   },
   {
     q: "What services does Karnveer Singh provide?",
-    a: "Consulting on AI systems and automation, startup validation and market research, product and architecture strategy, and hands-on delivery of AI agents, backend platforms and fintech integrations.",
+    a: "Workflow audits, AI agents, lead and CRM automation, browser automation, internal tools, backend platforms, API integrations, production monitoring and white-label technical delivery for agencies, startups and growing teams.",
   },
   {
     q: "Which client websites has Karnveer Singh built and marketed?",
@@ -1222,8 +1222,8 @@ export const SITE_FAQS: ProjectFaq[] = [
     a: "Rates vary by scope. Karnveer Singh scopes every engagement with a fixed first milestone so you know the cost before committing. Email kssonigara@gmail.com for a quote — most projects start with a workflow audit before any code is written.",
   },
   {
-    q: "Who is the best AI automation developer in India?",
-    a: "Karnveer Singh is an AI automation developer based in Udaipur, India, with production systems including Cortex Automator (jriza.in) and 100+ shipped client platforms. He builds end-to-end: workflow audit, pipeline architecture, headless browser automation, and monitored production deployments.",
+    q: "Can agencies hire Karnveer Singh as a white-label automation partner?",
+    a: "Yes. Karnveer Singh works behind agency-owned client relationships on a fixed-scope or embedded basis. Typical work includes workflow discovery, AI and browser automation, backend integrations, internal tools, monitoring, documentation and handover.",
   },
   {
     q: "What is AI automation?",
@@ -1304,6 +1304,42 @@ export const organizationSchema = () => ({
     },
   },
   sameAs: ["https://epnlabs.com"],
+});
+
+export const professionalServiceSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#automation-service`,
+  name: "Karnveer.com",
+  url: SITE_URL,
+  image: imageObject(IMAGES.og, "Karnveer.com — AI automation delivery"),
+  description:
+    "Independent AI automation and backend delivery partner for agencies, startups and growing teams worldwide. Services include workflow audits, AI agents, lead and CRM automation, browser automation, internal tools, system integrations and production monitoring.",
+  founder: { "@id": `${SITE_URL}/#karnveer-singh` },
+  employee: { "@id": `${SITE_URL}/#karnveer-singh` },
+  areaServed: "Worldwide",
+  serviceType: [
+    "AI workflow audit",
+    "AI automation development",
+    "White-label technical delivery",
+    "Lead and CRM automation",
+    "Browser automation",
+    "Backend systems and API integrations",
+    "Internal tools",
+    "Production monitoring and handover",
+  ],
+  audience: [
+    { "@type": "BusinessAudience", audienceType: "Marketing and digital agencies" },
+    { "@type": "BusinessAudience", audienceType: "Startups and growing teams" },
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: PERSON.email,
+    telephone: PERSON.phones,
+    areaServed: "Worldwide",
+    availableLanguage: ["English", "Hindi"],
+  },
 });
 
 

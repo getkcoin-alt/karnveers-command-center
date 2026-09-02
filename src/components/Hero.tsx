@@ -18,13 +18,12 @@ const LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-
 const ROLES = [
-  "AI Systems Builder",
+  "AI Automation Delivery Partner",
   "Autonomous Agent Engineer",
-  "Senior Software Developer",
-  "Startup Validator",
-  "Pattern Thinker",
+  "White-label Technical Partner",
+  "Workflow & Backend Architect",
+  "Product Engineer",
 ];
 
 export function Nav({ onGlyphClick }: { onGlyphClick: () => void }) {
@@ -176,7 +175,6 @@ export function Nav({ onGlyphClick }: { onGlyphClick: () => void }) {
   );
 }
 
-
 export function Hero() {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -203,7 +201,7 @@ export function Hero() {
           transition={{ duration: 0.8 }}
           className="font-mono text-xs uppercase tracking-[0.4em] text-accent"
         >
-          System Online
+          Available for global freelance projects
         </motion.p>
 
         <motion.h1
@@ -214,7 +212,7 @@ export function Hero() {
         >
           <span className="text-aurora">Karnveer Singh</span>
           <span className="mt-4 block text-base font-medium tracking-[0.18em] text-muted-foreground sm:text-lg md:text-xl">
-            AI Systems Builder &amp; Autonomous Agent Engineer
+            AI Automation Partner for Agencies &amp; Growing Teams
           </span>
         </motion.h1>
 
@@ -239,10 +237,32 @@ export function Hero() {
           transition={{ delay: 0.6, duration: 0.9 }}
           className="mx-auto mt-6 max-w-xl text-balance text-sm leading-relaxed text-muted-foreground sm:text-base"
         >
-          Building AI that thinks, remembers, and helps humans build faster. I research markets,
-          build AI systems, automate businesses, and prototype products that feel like they&apos;re
-          from the future.
+          I turn repetitive operations into reliable AI workflows—lead routing, CRM updates,
+          reporting, browser automation, internal tools and custom backend systems. Start with a
+          focused workflow audit and a fixed first milestone.
         </motion.p>
+
+        <motion.ul
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.68, duration: 0.8 }}
+          className="mx-auto mt-6 flex max-w-2xl flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground"
+          aria-label="Engagement highlights"
+        >
+          {[
+            "Worldwide delivery",
+            "White-label friendly",
+            "6+ years engineering",
+            "Fixed first milestone",
+          ].map((item) => (
+            <li
+              key={item}
+              className="rounded-full border border-border/80 bg-background/40 px-3 py-2 backdrop-blur-sm"
+            >
+              {item}
+            </li>
+          ))}
+        </motion.ul>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -250,14 +270,10 @@ export function Hero() {
           transition={{ delay: 0.75, duration: 0.8 }}
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
-          <MagneticButton href="#client-work">Projects Delivered to Clients</MagneticButton>
-          <MagneticButton href="#projects" variant="ghost">
-            Explore the Lab
+          <MagneticButton href="#contact">Start with a Workflow Audit</MagneticButton>
+          <MagneticButton href="#client-work" variant="ghost">
+            See Delivered Systems
           </MagneticButton>
-          <MagneticButton href="#contact" variant="ghost">
-            Let&apos;s Build
-          </MagneticButton>
-
         </motion.div>
       </div>
     </section>

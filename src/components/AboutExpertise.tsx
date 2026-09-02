@@ -2,10 +2,10 @@ import { FileText } from "lucide-react";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const STORY = [
-  "I'm not just a software developer. I enjoy finding patterns that most people miss.",
-  "Sometimes that becomes an AI assistant. Sometimes it's a startup. Sometimes it's automation that saves thousands of hours.",
-  "I believe software shouldn't just solve problems — it should create entirely new ways of working.",
-  "Today I'm focused on AI agents, startup validation, automation, market intelligence, and products that can scale globally. That philosophy shows up across production AI applications, automation platforms, fintech systems and autonomous agents.",
+  "I work with agencies, founders and growing teams that are losing time to repetitive operations or need a dependable technical partner behind client delivery.",
+  "The engagement starts by mapping one expensive workflow. I identify the handoffs, failure points and integrations, then define a fixed first milestone before code begins.",
+  "From there I build the working system: AI agents, browser automation, CRM and reporting pipelines, internal tools, APIs and production monitoring.",
+  "I also run independent research through EPN Labs and build long-horizon systems such as Scrappy Singh. Scriza remains the professional foundation and guardian behind my journey.",
 ];
 
 const STATS = [
@@ -20,8 +20,8 @@ export function About() {
     <section id="about" className="relative mx-auto max-w-6xl px-5 py-28 sm:py-36">
       <SectionHeading
         eyebrow="01 — Origin"
-        title="A story, not a skill list."
-        description="Senior Software Developer turned AI systems builder — Udaipur, Rajasthan."
+        title="One operator from workflow to production."
+        description="Independent AI automation developer and backend systems engineer — based in Udaipur, working worldwide."
       />
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
@@ -46,7 +46,9 @@ export function About() {
             {STATS.map((s) => (
               <div key={s.k} className="p-6">
                 <p className="text-aurora text-3xl font-semibold">{s.v}</p>
-                <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">{s.k}</p>
+                <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
+                  {s.k}
+                </p>
               </div>
             ))}
           </div>
@@ -57,18 +59,33 @@ export function About() {
 }
 
 const EXPERTISE = [
-  { title: "AI Agents", note: "Orchestration, tools, memory" },
-  { title: "Autonomous Systems", note: "Self-directed multi-step execution" },
-  { title: "Startup Validation", note: "Signal before spend" },
-  { title: "Market Research", note: "Demand mapping & intelligence" },
-  { title: "Product Strategy", note: "Positioning to roadmap" },
-  { title: "FinTech", note: "UPI payouts, merchant integrations" },
-  { title: "Automation Platforms", note: "Scraping, bots, workflow removal" },
-  { title: "AI Voice Systems", note: "Natural, contextual conversation" },
-  { title: "Backend Architecture", note: "FastAPI, Django, Spring Boot" },
-  { title: "Microservices", note: "Redis, Celery, event-driven" },
-  { title: "AI-first Applications", note: "Shipped end to end with agents" },
-  { title: "Computer Vision & OCR", note: "OpenCV, YOLOv5, Tesseract" },
+  { title: "Workflow Audits", note: "Find the highest-value process to automate first" },
+  {
+    title: "White-label Delivery",
+    note: "Technical execution behind agency-owned client relationships",
+  },
+  {
+    title: "Lead & CRM Automation",
+    note: "Qualification, enrichment, routing and follow-up systems",
+  },
+  {
+    title: "Reporting & Operations",
+    note: "Reliable data movement, dashboards and recurring workflows",
+  },
+  { title: "Browser Automation", note: "Resilient multi-step execution across web tools" },
+  { title: "Backend & Integrations", note: "FastAPI, Django, Spring Boot, APIs and webhooks" },
+  { title: "AI Agents", note: "Tool use, orchestration, memory and verification" },
+  { title: "Document Intelligence", note: "OCR, extraction, classification and structured output" },
+  {
+    title: "Full-stack Products",
+    note: "React, TypeScript and production-ready application delivery",
+  },
+  { title: "FinTech Systems", note: "UPI payouts, merchant integrations and reconciliation" },
+  { title: "Market Intelligence", note: "Research pipelines, demand mapping and signal discovery" },
+  {
+    title: "Production Reliability",
+    note: "Monitoring, retries, alerts, documentation and handover",
+  },
 ];
 
 export function Expertise() {
@@ -76,14 +93,17 @@ export function Expertise() {
     <section id="expertise" className="relative mx-auto max-w-6xl px-5 py-28 sm:py-36">
       <SectionHeading
         eyebrow="04 — Capabilities"
-        title="What I build."
-        description="AI-driven applications, fintech systems, automation suites, microservices and full-stack delivery."
+        title="Automation that removes operational drag."
+        description="Focused audits, fixed-scope builds and embedded delivery partnerships for agencies, startups and growing teams."
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {EXPERTISE.map((e, i) => (
           <Reveal key={e.title} delay={(i % 3) * 0.06}>
             <div className="glass glass-hover group h-full rounded-2xl p-6">
-              <div className="mb-5 h-1 w-10 rounded-full" style={{ background: "var(--gradient-aurora)" }} />
+              <div
+                className="mb-5 h-1 w-10 rounded-full"
+                style={{ background: "var(--gradient-aurora)" }}
+              />
               <h3 className="text-lg font-semibold">{e.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{e.note}</p>
               <span className="mt-6 block font-mono text-[10px] uppercase tracking-[0.3em] text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
