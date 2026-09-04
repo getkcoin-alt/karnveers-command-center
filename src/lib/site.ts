@@ -931,7 +931,7 @@ export const PROJECTS: Project[] = [
       },
     ],
 
-    researchSlugs: ["ai-memory", "pattern-recognition", "human-ai-collaboration"],
+    researchSlugs: ["ai-memory", "pattern-recognition", "human-ai-collaboration", "vault-zeta-ai-agent-memory-architecture"],
   },
   {
     slug: "epn-labs",
@@ -1061,11 +1061,151 @@ export type ResearchNote = {
   title: string;
   summary: string;
   published: string;
+  updated?: string;
   body: string[];
   projectSlugs: string[];
+  keywords?: string[];
+  architecture?: { name: string; role: string; description: string }[];
+  loop?: string[];
+  sections?: { heading: string; paragraphs: string[]; bullets?: string[] }[];
+  faqs?: ProjectFaq[];
+  repository?: string;
+  sources?: { label: string; url: string }[];
 };
 
 export const RESEARCH: ResearchNote[] = [
+  {
+    slug: "vault-zeta-ai-agent-memory-architecture",
+    title: "Vault Zeta: long-term memory architecture for AI agents",
+    summary:
+      "Vault Zeta is Karnveer Singh's model-agnostic continuity architecture for AI agents. It separates identity, durable memory, execution and human governance so an agent can resume across sessions, models and machines without losing its history or exceeding its authority.",
+    published: "2026-09-04",
+    updated: "2026-09-04",
+    keywords: [
+      "AI agent memory architecture",
+      "long-term memory for AI agents",
+      "stateful AI agents",
+      "persistent AI assistant",
+      "model-agnostic AI architecture",
+      "AI agent continuity",
+      "durable agent execution",
+      "RAG vs agent memory",
+      "human-in-the-loop AI safety",
+    ],
+    body: [
+      "The short answer: Vault Zeta is the durable continuity layer behind Scrappy Singh. It stores typed memories, decisions, goals, provenance and resumable checkpoints while keeping the language model and execution runtime replaceable. A model can change, a process can restart, or a machine can fail without treating the next session as a brand-new agent.",
+      "This is a public architecture and specification, backed by private working prototypes. It is not yet a production-ready open-source SDK. That distinction matters: the design is published so distributed-systems, memory, safety and human-computer-interaction experts can inspect its boundaries before implementation choices harden.",
+    ],
+    architecture: [
+      {
+        name: "Scrappy",
+        role: "Identity and cognition",
+        description: "Understands, reasons, plans and learns. The model is a replaceable reasoning engine, not the identity itself.",
+      },
+      {
+        name: "Vault Zeta",
+        role: "Continuity substrate",
+        description: "Preserves durable experience, typed memory, provenance, goals, decisions, schema history and safe-resumption checkpoints.",
+      },
+      {
+        name: "Scrappy OS",
+        role: "Execution and control",
+        description: "Owns tools, permissions, budgets, sandboxing, runtime audit and secret resolution. Vault Zeta never grants authority.",
+      },
+      {
+        name: "Command Center",
+        role: "Human governance",
+        description: "Gives the owner inspection, approval, override, pause, revocation and shutdown controls.",
+      },
+    ],
+    loop: ["Observe", "Understand", "Remember", "Reason", "Plan", "Act", "Verify", "Learn", "Improve"],
+    sections: [
+      {
+        heading: "How Vault Zeta works",
+        paragraphs: [
+          "Scrappy writes and reads through a versioned Vault interface; it never depends directly on one database. Separately, it requests actions through a capability interface controlled by Scrappy OS. This parallel separation means storage can move from files to an event store, relational database or graph without changing the agent's identity contract, and tools can change without contaminating canonical memory.",
+          "A memory record is typed as episodic experience, semantic knowledge, learned procedure, decision, goal, relationship context or world state. Each durable write carries provenance, confidence, timestamps, retention policy and a schema version. Embeddings may accelerate retrieval, but they are treated as disposable indexes rather than canonical memory.",
+          "Before a pause or migration, Vault Zeta records a checkpoint: the agent-contract version, memory cursor, active goals, pending actions, remaining authority, resource budget and required verification. On resume, the runtime validates the checkpoint, re-checks the outside world, rejects expired permission and avoids replaying irreversible work without an idempotency record.",
+        ],
+      },
+      {
+        heading: "Why this architecture is designed to last",
+        paragraphs: [
+          "Long-lasting architecture is less about predicting the winning model or database and more about making both replaceable. Vault Zeta protects stable concepts—identity, memory types, provenance, policy and checkpoints—behind contracts, while adapters absorb vendor and infrastructure change.",
+        ],
+        bullets: [
+          "Model-independent identity: switching an LLM does not erase canonical memory.",
+          "Replaceable persistence: file, relational, event, graph and vector systems remain adapters.",
+          "Schema evolution: migrations are explicit, versioned and reversible where possible.",
+          "Provenance by design: consequential state can be traced to an actor and source.",
+          "Safe resumption: failures and migrations restart from verified checkpoints, not guesses.",
+          "Human authority: permissions, budgets, override and shutdown live outside the agent.",
+        ],
+      },
+      {
+        heading: "What makes Vault Zeta different",
+        paragraphs: [
+          "It is not a bigger context window, a transcript archive, a vector database with a dramatic name, or an excuse for uncontrolled autonomy. RAG answers, 'Which documents are relevant now?' Vault Zeta addresses the broader continuity question: 'What has this agent experienced, decided, promised, learned and been authorized to do—and can we prove it?'",
+          "It also draws a hard negative boundary. Secrets, raw infrastructure logs, generic deployment configuration and unrestricted tool access do not belong in a portable memory export. That makes continuity useful without smuggling operational authority from one machine to another.",
+        ],
+      },
+      {
+        heading: "Why clients around the world should care",
+        paragraphs: [
+          "The commercial value is continuity without lock-in. A support agent can retain approved customer context; a development agent can resume a multi-day build; a research system can preserve evidence and decision history; and an operations copilot can recover after failure without repeating a payment, message or deployment.",
+          "The architecture gives global teams an out-of-the-box starting point for the parts that are usually rediscovered late: memory classes, provenance, checkpoints, permission expiry, idempotency, human override and model portability. A real engagement still adapts those contracts to the client's regulation, threat model, data residency and workflow.",
+          "Karnveer Singh works with startups, agencies and product teams on AI-agent architecture, durable automation and human-controlled execution. The useful outcome is not an impressive demo; it is a system that can explain its state, survive change and fail safely.",
+        ],
+        bullets: [
+          "Durable customer-support and account copilots",
+          "Development agents that resume long-running engineering work",
+          "Evidence-backed research and market-intelligence systems",
+          "Operations agents with approval gates and replay protection",
+          "Private personal AI that can migrate across models and machines",
+        ],
+      },
+      {
+        heading: "Open collaboration for experts",
+        paragraphs: [
+          "The public Vault Zeta repository contains the architecture, memory and checkpoint schemas, ADRs, governance, security policy and roadmap. Contributions are invited from distributed-systems engineers, knowledge-graph researchers, agent-memory builders, safety specialists, privacy engineers, HCI researchers and evaluators.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is long-term memory for AI agents?",
+        a: "Long-term agent memory is durable, structured state that survives the current prompt and session. It can include verified facts, experiences, decisions, goals, procedures and provenance, with policies controlling retrieval, retention and deletion.",
+      },
+      {
+        q: "How do AI agents remember across sessions?",
+        a: "They persist selected state outside the model, then retrieve and validate it in later sessions. Vault Zeta adds typed records, provenance, versioned contracts and resumable checkpoints so continuity is auditable instead of being a raw transcript reload.",
+      },
+      {
+        q: "What is the difference between RAG and agent memory?",
+        a: "RAG retrieves relevant documents for a question. Agent memory also represents the agent's experiences, decisions, goals, learned procedures, relationships and state transitions. Vector search can index memory, but it is not the whole continuity system.",
+      },
+      {
+        q: "How can an AI agent survive a model change?",
+        a: "Keep identity, canonical memory, policy and checkpoints in model-neutral contracts. The replacement model receives the relevant state through an adapter and must pass compatibility and behavior evaluations before it is trusted.",
+      },
+      {
+        q: "How does Vault Zeta keep autonomous AI under human control?",
+        a: "Vault Zeta preserves state but cannot grant execution authority. Scrappy OS enforces scoped permissions, budgets, sandboxing and audit, while Command Center preserves human approval, override, revocation and shutdown.",
+      },
+      {
+        q: "Is Vault Zeta open source?",
+        a: "The architecture draft, schemas and collaboration materials are public under Apache-2.0. It is an open specification and expert collaboration project today, not yet a production-ready SDK.",
+      },
+    ],
+    repository: "https://github.com/getkcoin-alt/vault-zeta",
+    sources: [
+      { label: "LangGraph persistence", url: "https://docs.langchain.com/oss/python/langgraph/persistence" },
+      { label: "Temporal durable execution", url: "https://docs.temporal.io/evaluate/understanding-temporal" },
+      { label: "W3C PROV-O", url: "https://www.w3.org/TR/prov-o/" },
+      { label: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework" },
+    ],
+    projectSlugs: ["scrappy-singh", "epn-labs"],
+  },
   {
     slug: "ai-memory",
     title: "AI Memory: why context windows are not memory",
@@ -1422,13 +1562,14 @@ export const articleSchema = (n: ResearchNote) => ({
   headline: n.title,
   description: n.summary,
   datePublished: n.published,
-  dateModified: n.published,
+  dateModified: n.updated ?? n.published,
   url: `${SITE_URL}/research/${n.slug}`,
   mainEntityOfPage: `${SITE_URL}/research/${n.slug}`,
   author: { "@id": `${SITE_URL}/#karnveer-singh` },
   publisher: { "@id": `${SITE_URL}/#epn-labs` },
   image: imageObject(IMAGES.og, n.title),
   inLanguage: "en",
+  keywords: n.keywords?.join(", "),
   about: n.projectSlugs.map((s) => ({ "@id": `${SITE_URL}/projects/${s}#project` })),
   speakable: speakableSpec,
 });

@@ -33,7 +33,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/research", changefreq: "weekly", priority: "0.8" },
           ...RESEARCH.map((n) => ({
             path: `/research/${n.slug}`,
-            lastmod: n.published,
+            lastmod: n.updated ?? n.published,
             changefreq: "yearly" as const,
             priority: "0.7",
           })),
