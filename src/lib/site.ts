@@ -1167,7 +1167,7 @@ export const RESEARCH: ResearchNote[] = [
       {
         heading: "Open collaboration for experts",
         paragraphs: [
-          "The public Vault Zeta repository contains the architecture, memory and checkpoint schemas, ADRs, governance, security policy and roadmap. Contributions are invited from distributed-systems engineers, knowledge-graph researchers, agent-memory builders, safety specialists, privacy engineers, HCI researchers and evaluators.",
+          "The Vault Zeta collaboration package covers the architecture, memory and checkpoint schemas, ADRs, governance, security policy and roadmap. Expert review is invited from distributed-systems engineers, knowledge-graph researchers, agent-memory builders, safety specialists, privacy engineers, HCI researchers and evaluators.",
         ],
       },
     ],
@@ -1194,10 +1194,9 @@ export const RESEARCH: ResearchNote[] = [
       },
       {
         q: "Is Vault Zeta open source?",
-        a: "The architecture draft, schemas and collaboration materials are public under Apache-2.0. It is an open specification and expert collaboration project today, not yet a production-ready SDK.",
+        a: "The architecture draft, schemas and collaboration materials are prepared under Apache-2.0 for public expert review. It is a specification and collaboration project, not yet a production-ready SDK.",
       },
     ],
-    repository: "https://github.com/getkcoin-alt/vault-zeta",
     sources: [
       { label: "LangGraph persistence", url: "https://docs.langchain.com/oss/python/langgraph/persistence" },
       { label: "Temporal durable execution", url: "https://docs.temporal.io/evaluate/understanding-temporal" },

@@ -71,7 +71,6 @@ export const Route = createFileRoute("/llms.txt")({
           `- [Client work](${SITE_URL}/work): delivered client platforms and case studies`,
           `- [Research](${SITE_URL}/research): notes on agents, memory and AI systems`,
           `- [Vault Zeta architecture](${SITE_URL}/research/vault-zeta-ai-agent-memory-architecture): model-agnostic long-term memory, provenance, governance and safe resumption for AI agents`,
-          `- [Vault Zeta public repository](https://github.com/getkcoin-alt/vault-zeta): schemas, ADRs, roadmap and expert collaboration`,
           `- [Resume](${SITE_URL}/resume.pdf): full CV`,
           ``,
           `## Projects built by Karnveer Singh`,

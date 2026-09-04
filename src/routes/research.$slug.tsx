@@ -205,7 +205,7 @@ function ResearchNotePage() {
           </section>
         ) : null}
 
-        {note.repository ? (
+        {note.slug === "vault-zeta-ai-agent-memory-architecture" ? (
           <section className="glass mt-14 rounded-2xl p-6">
             <h2 className="text-2xl font-semibold">Need this architecture adapted to your product?</h2>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">
